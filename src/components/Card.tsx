@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 
 export enum CardVariant {
     outlined = 'outlined',
@@ -10,7 +10,6 @@ interface CardProps {
     height?: string;
     variant?: string;
     children?: React.ReactNode;
-    onClick: () => void;
 }
 
 
@@ -20,13 +19,14 @@ const Card: React.FC<CardProps> =
     height,
     variant,
     children,
-    onClick,
 }) => {
+    const [state, setState] = useState(0);
+
   return (
     <div style={{width, height, border: variant ===CardVariant.outlined ? '1px solid gray' : 'none',
         background: variant === CardVariant.outlined ? 'lightgray' : '',
     }}
-    onClick={onClick}>
+    >
     {children}
     </div>
   );
